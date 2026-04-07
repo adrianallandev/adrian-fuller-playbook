@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adrian Fuller - VP/SVP Executive Playbook 2026</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75'>🚀</text></svg>">
+    <style>
+        *{box-sizing:border-box;margin:0;padding:0}
+        html,body{height:100%;width:100%}
+        body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubuntu,Cantarell,sans-serif;color:#1a1a1a;background:#fafafa;padding:0;margin:0}
+        .cop-wrap{padding:2rem 1rem;max-width:1000px;margin:0 auto}
+        .header{text-align:center;margin-bottom:2rem}
+        .header-title{font-size:32px;font-weight:600;margin-bottom:0.5rem;color:#1a1a1a}
+        .header-sub{font-size:14px;color:#666;margin-bottom:1rem}
+        .header-stat{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:1.5rem;padding:1rem;background:#fff;border:1px solid #e0e0e0;border-radius:8px}
+        .stat-item{text-align:center}
+        .stat-num{font-size:24px;font-weight:600;color:#185FA5}
+        .stat-label{font-size:12px;color:#999;margin-top:4px}
+        .phase-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:1.5rem}
+        @media(max-width:768px){.phase-grid{grid-template-columns:repeat(2,1fr)}}
+        @media(max-width:480px){.phase-grid{grid-template-columns:1fr}}
+        .phase-card{background:#fff;border:2px solid #e0e0e0;border-radius:12px;padding:1rem;cursor:pointer;transition:all 0.2s}
+        .phase-card:hover{border-color:#185FA5;box-shadow:0 2px 8px rgba(24,95,165,0.1)}
+        .phase-card.active{border-color:#185FA5;background:#f0f8ff;box-shadow:0 4px 12px rgba(24,95,165,0.15)}
+        .phase-num{font-size:11px;font-weight:600;color:#999;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px}
+        .phase-title{font-size:14px;font-weight:600;color:#1a1a1a;margin-bottom:4px}
+        .phase-sub{font-size:12px;color:#666;margin-bottom:8px}
+        .phase-badge{display:inline-block;font-size:11px;padding:4px 10px;border-radius:4px;font-weight:600}
+        .detail-panel{background:#fff;border:1px solid #e0e0e0;border-radius:12px;padding:2rem;margin-bottom:1.5rem;box-shadow:0 2px 8px rgba(0,0,0,0.04)}
+        .panel-header{display:flex;align-items:center;gap:16px;margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:2px solid #f0f0f0}
+        .panel-icon{width:48px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+        .panel-title{font-size:22px;font-weight:600;color:#1a1a1a}
+        .panel-subtitle{font-size:13px;color:#999;margin-top:2px}
+        .step-list{display:flex;flex-direction:column;gap:16px}
+        .step-item{display:flex;gap:16px;align-items:flex-start;padding:1rem;background:#fafafa;border-radius:8px;border-left:4px solid #ddd}
+        .step-item.active{background:#f0f8ff;border-left-color:#185FA5}
+        .step-num{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex-shrink:0;color:#fff}
+        .step-content{flex:1}
+        .step-title{font-size:15px;font-weight:600;color:#1a1a1a;margin-bottom:6px}
+        .step-desc{font-size:13px;color:#555;line-height:1.6}
+        .step-tag{display:inline-block;font-size:11px;padding:3px 10px;border-radius:4px;margin-top:8px;font-weight:600}
+        .metrics-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:1.5rem;padding-top:1.5rem;border-top:2px solid #f0f0f0}
+        @media(max-width:768px){.metrics-row{grid-template-columns:repeat(2,1fr)}}
+        @media(max-width:480px){.metrics-row{grid-template-columns:1fr}}
+        .metric-card{background:#f8f8f8;border-radius:8px;padding:1rem;text-align:center;border:1px solid #e0e0e0}
+        .metric-val{font-size:20px;font-weight:700;color:#185FA5;line-height:1.2}
+        .metric-label{font-size:11px;color:#999;margin-top:6px;font-weight:500}
+        .weekly-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:1rem}
+        .week-day{background:#f8f8f8;border:1px solid #e0e0e0;border-radius:8px;padding:10px 6px;text-align:center}
+        .week-day:hover{background:#f0f8ff;border-color:#185FA5}
+        .week-day-name{color:#999;margin-bottom:6px;font-weight:600;font-size:11px}
+        .week-dot{width:10px;height:10px;border-radius:50%;margin:3px auto}
+        .week-label{color:#666;margin-top:6px;font-size:10px;font-weight:500}
+        .differentiators{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:1rem}
+        @media(max-width:768px){.differentiators{grid-template-columns:1fr}}
+        .diff-card{display:flex;gap:12px;padding:1rem;background:#f8f8f8;border-radius:8px;border-left:4px solid #185FA5}
+        .diff-icon{width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px}
+        .diff-title{font-size:13px;font-weight:600;color:#1a1a1a;margin-bottom:4px}
+        .diff-desc{font-size:12px;color:#666;line-height:1.5}
+        .legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:1rem;padding-top:1rem;border-top:1px solid #e0e0e0}
+        .legend-item{display:flex;align-items:center;gap:6px;font-size:11px;color:#666}
+        .legend-dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+        .nav-hint{font-size:12px;color:#999;text-align:center;margin-bottom:1rem;font-weight:500}
+        .timeline-block{background:#fff;border:1px solid #e0e0e0;border-radius:12px;padding:1.5rem;margin-bottom:1.5rem}
+        .timeline-block h3{font-size:13px;font-weight:600;color:#666;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:1rem}
+        .cta-box{background:linear-gradient(135deg,#185FA5 0%,#0F4C7B 100%);color:#fff;border-radius:12px;padding:1.5rem;margin-top:2rem;text-align:center}
+        .cta-title{font-size:16px;font-weight:600;margin-bottom:0.5rem}
+        .cta-desc{font-size:13px;margin-bottom:1rem;opacity:0.95}
+        .footer{text-align:center;padding:2rem 0;color:#999;font-size:12px;border-top:1px solid #e0e0e0;margin-top:2rem}
+        .github-link{display:inline-block;margin-top:1rem;padding:0.5rem 1rem;background:#185FA5;color:#fff;text-decoration:none;border-radius:6px;font-weight:500;font-size:12px}
+        .github-link:hover{background:#0F4C7B}
+    </style>
+</head>
+<body>
+
+<div class="cop-wrap">
+
+<div class="header">
+  <div class="header-title">🚀 Adrian Fuller: VP/SVP Acceleration Playbook</div>
+  <div class="header-sub">Your structured path to $300K-$450K+ leadership role</div>
+  <div class="header-stat">
+    <div class="stat-item">
+      <div class="stat-num">30+</div>
+      <div class="stat-label">Years enterprise leadership</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">1,000+</div>
+      <div class="stat-label">Mission-critical apps built</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">300+</div>
+      <div class="stat-label">Engineers led globally</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">4–6 mo</div>
+      <div class="stat-label">Timeline to offer</div>
+    </div>
+  </div>
+</div>
+
+<p class="nav-hint">👇 Click any phase to see your action plan</p>
+
+<div class="phase-grid" id="phaseGrid"></div>
+<div class="detail-panel" id="detailPanel"></div>
+
+<div class="timeline-block">
+  <h3>📅 Your weekly execution rhythm</h3>
+  <div class="weekly-grid">
+    <div class="week-day">
+      <div class="week-day-name">MON</div>
+      <div class="week-dot" style="background:#185FA5"></div>
+      <div class="week-dot" style="background:#0F6E56"></div>
+      <div class="week-label">Network + Applications</div>
+    </div>
+    <div class="week-day">
+      <div class="week-day-name">TUE</div>
+      <div class="week-dot" style="background:#993C1D"></div>
+      <div class="week-dot" style="background:#185FA5"></div>
+      <div class="week-label">Content + Recruiter</div>
+    </div>
+    <div class="week-day">
+      <div class="week-day-name">WED</div>
+      <div class="week-dot" style="background:#0F6E56"></div>
+      <div class="week-dot" style="background:#534AB7"></div>
+      <div class="week-label">Research + Follow-up</div>
+    </div>
+    <div class="week-day">
+      <div class="week-day-name">THU</div>
+      <div class="week-dot" style="background:#185FA5"></div>
+      <div class="week-dot" style="background:#993C1D"></div>
+      <div class="week-label">Network + Apply</div>
+    </div>
+    <div class="week-day">
+      <div class="week-day-name">FRI</div>
+      <div class="week-dot" style="background:#534AB7"></div>
+      <div class="week-dot" style="background:#0F6E56"></div>
+      <div class="week-label">LinkedIn + Review</div>
+    </div>
+    <div class="week-day">
+      <div class="week-day-name">SAT</div>
+      <div class="week-dot" style="background:#888780"></div>
+      <div class="week-label">Prep + Practice</div>
+    </div>
+    <div class="week-day">
+      <div class="week-day-name">SUN</div>
+      <div class="week-dot" style="background:#888780"></div>
+      <div class="week-label">Plan next week</div>
+    </div>
+  </div>
+  <div class="legend">
+    <span class="legend-item"><span class="legend-dot" style="background:#185FA5"></span>Networking</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#0F6E56"></span>Applications</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#993C1D"></span>Recruiter outreach</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#534AB7"></span>Content/brand</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#888780"></span>Prep work</span>
+  </div>
+</div>
+
+<div class="timeline-block">
+  <h3>💎 Your power differentiators — lead with these always</h3>
+  <div class="differentiators">
+    <div class="diff-card">
+      <div class="diff-icon" style="background:#E6F1FB">☁️</div>
+      <div>
+        <div class="diff-title">Zero-to-1,000 Cloud Build</div>
+        <div class="diff-desc">Architected & scaled UBS Azure platform from zero to 1,000+ mission-critical apps supporting all business lines. This is rare, provable enterprise-scale leadership.</div>
+      </div>
+    </div>
+    <div class="diff-card">
+      <div class="diff-icon" style="background:#E1F5EE">⚙️</div>
+      <div>
+        <div class="diff-title">SRE at Scale (300+ engineers)</div>
+        <div class="diff-desc">Led global SRE org across UK, Switzerland, APAC, USA. 40% incident reduction, 75% MTTR improvement. Grounded in Google SRE principles and observability-first culture.</div>
+      </div>
+    </div>
+    <div class="diff-card">
+      <div class="diff-icon" style="background:#EEEDFE">💰</div>
+      <div>
+        <div class="diff-title">Cost Optimization & ROI</div>
+        <div class="diff-desc">Recovered $M+ in SLA breach credits. Owned 200+ IaC solutions eliminating 800+ engineer-hours of toil per month. CFO-visible business impact.</div>
+      </div>
+    </div>
+    <div class="diff-card">
+      <div class="diff-icon" style="background:#EAF3DE">📋</div>
+      <div>
+        <div class="diff-title">Regulated Industry Expertise</div>
+        <div class="diff-desc">Maintained zero audit failures through 5+ regulatory reviews during exponential platform growth. Deep compliance, governance, and risk management experience.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+const phases = [
+  {num:"Phase 1",title:"LinkedIn Optimization & Executive Presence",sub:"Weeks 1–3",color:"#185FA5",bgColor:"#E6F1FB",icon:"💼",
+   steps:[
+    {n:1,t:"Rewrite your LinkedIn headline",d:"Current: Status unknown. Target: 'VP Engineering/Cloud Infrastructure | Enterprise Scale Platform Leader | Former UBS Global Director, SRE & Data | F500 Infrastructure Executive'. This is scannable, keyword-rich, and immediately signals seniority. Include: VP/SVP title target, your core discipline (cloud, infrastructure, SRE), and proof (former role + company).",tag:"Branding",tagBg:"#E6F1FB",tagColor:"#185FA5"},
+    {n:2,t:"Rebuild your About section (250 words, first-person, narrative)",d:"Write like you're speaking to a CIO or venture investor. Open with stakes: 'I partner with C-suite teams to architect and scale enterprise platforms that power global business at mission-critical scale.' Highlight: cloud from zero (1,000+ apps), team building (300+ engineers), cost impact ($M+ recovered), and regulated industry expertise. Close with 'I'm exploring my next challenge in [cloud/infra/data/engineering] leadership at F500 or high-growth companies.' Avoid buzzwords—use your real outcomes.",tag:"Narrative",tagBg:"#EEEDFE",tagColor:"#534AB7"},
+    {n:3,t:"Pin 5–7 recommendations from VPs/SVPs you've worked with",d:"Reach out to: former UBS VPs, IBM leaders, Asurion executives you reported to or partnered with. Provide them a 2-sentence template: 'Adrian led our global cloud transformation, scaling our platform from zero to 1,000+ apps. He's a rare combination of technical depth, team leadership, and executive maturity.' Most will write something better. These matter—executives read recommendations from other executives first.",tag:"Social proof",tagBg:"#E1F5EE",tagColor:"#0F6E56"},
+    {n:4,t:"Add featured content & speaking proof",d:"If you have deck slides, articles, or videos from speaking engagements, pin them. If not, create one: record a 3-minute video titled 'How we scaled cloud SRE at a Top-5 global bank' or write a 1,500-word LinkedIn article on your most complex infrastructure lesson. This signals thought leadership and reduces recruiter risk.",tag:"Proof",tagBg:"#EAF3DE",tagColor:"#3B6D11"},
+    {n:5,t:"Get professional headshot",d:"This matters more at VP level than you might think. Invest $300–400 in a business portrait: dark suit, confident expression, professional background. Use across LinkedIn, email signature, and any speaking bios. Photography signals you take your executive positioning seriously.",tag:"Executive presence",tagBg:"#FAECE7",tagColor:"#993C1D"},
+   ],
+   metrics:[{v:"1",l:"New headline live"},{v:"250+",l:"Words in About"},{v:"5–7",l:"Recommendations secured"},{v:"1",l:"Featured content"}]},
+
+  {num:"Phase 2",title:"Target Company Research & Prospect Database",sub:"Weeks 2–5",color:"#0F6E56",bgColor:"#E1F5EE",icon:"🎯",
+   steps:[
+    {n:1,t:"Build target list: 40–50 companies",d:"Criteria: F200–500, $2B+ revenue, cloud transformation or infrastructure hiring in last 6 months, or recent executive change (new CTO/VP Engineering). Sources: LinkedIn Job Postings (filter VP Cloud/Infrastructure roles), Crunchbase (infrastructure funding rounds), CIO.com (digital transformation announcements), TechCrunch (enterprise funding). Sectors: financial services, healthcare tech, e-commerce, cloud vendors, enterprise software.",tag:"Research",tagBg:"#E1F5EE",tagColor:"#0F6E56"},
+    {n:2,t:"For each company, map 3–5 decision-makers",d:"Use LinkedIn search: '[Company] VP Engineering', '[Company] Chief Architect', '[Company] Cloud', etc. Document: name, current title, career arc (where they came from—shows what they value), recent activity (last 3 posts), any mutual connections. This becomes your 'warm intro target list.' You're looking for people who rose through technical merit + leadership.",tag:"Intelligence",tagBg:"#E6F1FB",tagColor:"#185FA5"},
+    {n:3,t:"Understand each company's platform challenge",d:"Read: last 3 quarterly earnings transcripts (search investor relations site, use Seeking Alpha for text), recent Glassdoor reviews by engineers (focus on 'infrastructure stability' and 'tech debt' complaints), LinkedIn posts by current engineering leaders (tone tells you their pain), news articles re: outages or tech announcements. Document in one line: 'Company X is scaling infrastructure to support 10x user growth but has legacy monolith problem.'",tag:"Context",tagBg:"#EEEDFE",tagColor:"#534AB7"},
+    {n:4,t:"Create prospect database in Google Sheets",d:"Columns: Company | Industry | Size | Contact 1 | Contact 2 | Contact 3 | Biggest Challenge | Connection Method (warm intro / cold email / recruiter) | Last Touched | Status (Not contacted / Contacted / Coffee call / Interview / Offer / Declined). This is your sales funnel. Aim for 150+ total contact records across 50 companies. Review weekly. Move contacts through the funnel.",tag:"Systems",tagBg:"#E1F5EE",tagColor:"#0F6E56"},
+    {n:5,t:"Identify 5 executive recruiters (retained searches)",d:"VP/SVP roles often come through retained recruiters first. Search LinkedIn for 'tech recruiter' + 'executive search' + 'VP Cloud' or reach out to known recruiters (Korn Ferry, Russell Tobin, CTG, Heidrick & Struggles). Email: 'I'm a VP/Sr. Director level cloud infrastructure leader exploring retained search opportunities. Here's my profile [1-pager]. Who are your current clients with active VP-level hiring?' This surfaces 10–15 pre-screened opportunities.",tag:"Channels",tagBg:"#EAF3DE",tagColor:"#3B6D11"},
+   ],
+   metrics:[{v:"50",l:"Target companies"},{v:"150+",l:"Prospect records"},{v:"3–5",l:"Contacts per company"},{v:"5",l:"Recruiter relationships"}]},
+
+  {num:"Phase 3",title:"Multi-Channel Outreach & Pipeline Building",sub:"Weeks 4–14",color:"#534AB7",bgColor:"#EEEDFE",icon:"📞",
+   steps:[
+    {n:1,t:"Warm introductions (the highest-ROI channel)",d:"Email 20–30 people in your network: 'I'm exploring VP/Sr. Director cloud infrastructure roles. I'd love a 15-min intro call with anyone at [Company 1, 2, 3] who leads engineering or cloud. Who do you know? I can take it from there.' Most will intro 1–2 people. You'll generate 20–40 warm intros. Warm intro → coffee call success rate: 60–70% response, 40–50% coffee call acceptance.",tag:"Networking",tagBg:"#E6F1FB",tagColor:"#185FA5"},
+    {n:2,t:"Personalized cold email campaign (50–75 targets)",d:"Subject: 'Scaling [Company's] cloud infrastructure—thought re: your [recent announcement/initiative]'. Body: Show you've researched them (mention specific initiative). Reference 1–2 of your outcomes that directly address their pain. Avoid: resume attachment (no), generic message (no), asking for a job (no). Aim for: 'Would a 20-minute conversation on [their specific challenge] be valuable?' Expected response rate: 5–10% (still good at scale). Follow up 1x after 5 days.",tag:"Outreach",tagBg:"#EEEDFE",tagColor:"#534AB7"},
+    {n:3,t:"LinkedIn connection + message sequence",d:"Connect with 100+ target executives. Wait 2–3 days for acceptance. Then: 'Hi [Name], appreciated your recent post on [their topic]. I've been working on similar challenges at UBS—scaled our platform from zero to 1,000+ apps. Would be curious to hear your thoughts on [specific aspect of their challenge]. Open to a brief call?' This approach converts 15–25% to coffee calls.",tag:"Social",tagBg:"#E1F5EE",tagColor:"#0F6E56"},
+    {n:4,t:"Attend 2–3 industry events (in-person networking)",d:"Target: AWS Summit, Cloud Native Computing Foundation event, tech leadership conferences (O'Reilly Architecture, DevOps Days). Schedule 10–15 meetings before arriving. Work the booth, ask thoughtful questions on panels, exchange contact info. Face-to-face converts at 20–30% (higher quality). Even if someone says 'not hiring now,' the relationship is warm for the future.",tag:"Events",tagBg:"#EAF3DE",tagColor:"#3B6D11"},
+    {n:5,t:"Manage coffee calls like sales (not interviews)",d:"Objective: Learn about their challenges, position your fit subtly, earn a follow-up conversation. Structure: (1) Listen—ask 'What's your biggest operational priority?' (2) Position—Bridge 1–2 wins: 'We faced that at UBS...' (3) Offer value—'Can I intro you to [person in your network] who solved this?' (4) Close soft—'Let's stay in touch.' NEVER ask 'Are you hiring?' Let them offer. Debrief every call: what did you learn? What would you do differently next time?",tag:"Execution",tagBg:"#FAECE7",tagColor:"#993C1D"},
+   ],
+   metrics:[{v:"20–30",l:"Network asks sent"},{v:"50–75",l:"Cold emails sent"},{v:"5–10%",l:"Cold response rate"},{v:"2–3",l:"Events attended"}]},
+
+  {num:"Phase 4",title:"Market Presence & Thought Leadership",sub:"Weeks 1–16 (Ongoing)",color:"#993C1D",bgColor:"#FAECE7",icon:"✍️",
+   steps:[
+    {n:1,t:"Publish LinkedIn content weekly (short-form, narrative-driven)",d:"Write 2–3 times per week. Format: 200–300 words, first-person, specific lesson. Topics: 'Why SRE fails in regulated industries', 'The real cost of cloud without observability', 'How we reduced incident MTTR from 45min to 8min', 'FinOps accountability at global scale'. Avoid: buzzwords, 'thought leadership', generic advice. Link 1–2 to your UBS experience. Tag relevant people/companies. This builds your personal brand faster than 100 cold emails.",tag:"Brand engine",tagBg:"#EEEDFE",tagColor:"#534AB7"},
+    {n:2,t:"Speak at 1–2 events in next 4 months",d:"Target: local tech meetups (free, easier to book), industry webinars, CIO forums, AWS/Azure community events. Title: '300-Engineer SRE Organization: Lessons from $100B+ Institution' or 'Zero to 1,000 Apps: Scaling Cloud in Regulated Industries'. One 20-minute talk generates more inbound recruiter interest than 50 applications. Sell it to event organizers: unique, proven, enterprise-scale lessons.",tag:"Visibility",tagBg:"#E6F1FB",tagColor:"#185FA5"},
+    {n:3,t:"Engage daily with industry analysts and influencers",d:"Follow Gartner analysts (cloud, infrastructure), Forrester researchers, cloud vendor executives, well-known CTOs (Charity Majors, Will Gallego, etc.). Write 1 thoughtful comment per day on posts you genuinely find interesting. Example: 'This. We had the same challenge at UBS—here's what we learned...' Five minutes daily puts your name in front of thousands. This is visibility compound interest.",tag:"Amplification",tagBg:"#E1F5EE",tagColor:"#0F6E56"},
+    {n:4,t:"Own one signature insight (your unique POV)",d:"The market rewards differentiation. Define your point of view: 'Why enterprise cloud fails without SRE discipline', 'The 80/20 rule for cloud cost optimization', 'Data mesh as infrastructure innovation.' Reference this consistently in recruiter calls, LinkedIn, interviews. It makes you memorable. When 10 candidates say 'I built cloud platforms,' the one with a clear, defensible POV stands out.",tag:"Differentiation",tagBg:"#EAF3DE",tagColor:"#3B6D11"},
+   ],
+   metrics:[{v:"3–4",l:"Posts per week"},{v:"1–2",l:"Speaking events"},{v:"Daily",l:"Engagement activity"},{v:"1",l:"Owned insight ready"}]},
+
+  {num:"Phase 5",title:"Interview Excellence & Executive Presence",sub:"Weeks 8+ (As interviews arrive)",color:"#3B6D11",bgColor:"#EAF3DE",icon:"🎤",
+   steps:[
+    {n:1,t:"Pre-interview research: 90 minutes minimum per company",d:"Read: last 3 quarterly earnings transcripts (note CEO priorities), 10-K annual report (platform description, growth story), latest Glassdoor engineering reviews (culture problems), CTO/VP LinkedIn activity (their priorities), news re: platform incidents or major hires, analyst report (Gartner, Forrester). Build a 1-page brief: company's biggest engineering challenge, org structure, who you'd be reporting to, what success looks like. Walk in knowing their pain better than most internal candidates.",tag:"Preparation",tagBg:"#FAECE7",tagColor:"#993C1D"},
+    {n:2,t:"Master the executive answer framework: Stakes → Decision → Measurable Result",d:"Every interview story must follow this: (1) Stakes—why it mattered to the business ('We were losing $XXM annually in SLA credits'); (2) Decision—what you decided/built ('I implemented vendor accountability program with SLA tracking'); (3) Result—measurable outcome ('Recovered $XXM, established performance floor'). Your UBS stories are rich with this. NEVER open with context. Open with stakes. Practice 8–10 stories until they're natural.",tag:"Storytelling",tagBg:"#EEEDFE",tagColor:"#534AB7"},
+    {n:3,t:"Prepare a 30–60–90 day plan for serious roles",d:"For VP/Sr. Director roles, increasingly expected. Structure: 30 days—what you'd assess (org structure, platform state, team quality, business priorities); 60 days—decisions (priorities, gaps, quick wins); 90 days—delivered (first measurable outcome). Shows executive maturity and reduces hiring risk. Write 1–2 pages per target company. This often breaks ties in final rounds.",tag:"Executive signal",tagBg:"#E6F1FB",tagColor:"#185FA5"},
+    {n:4,t:"Ask hard questions (evaluate them as much as they evaluate you)",d:"Ask: 'Who was the last person in this role and why did they leave?' 'How are IT/infrastructure investments decided—board level or C-suite?' 'What's your biggest operational risk in next 12 months?' Vague or defensive answers = red flag. You've proven you can scale platforms. You choose who deserves your leadership. This shifts power dynamic and signals executive confidence.",tag:"Power dynamic",tagBg:"#E1F5EE",tagColor:"#0F6E56"},
+    {n:5,t:"Debrief every interview within 24 hours (continuous improvement loop)",d:"Write: every question asked, moments you felt off-balance, answers you wish you'd given differently. Refine stories after each interview. The candidate who practices between rounds improves faster than one who waits passively. If you go through 3 interviews with Company A, you should noticeably improve between round 1 and 3.",tag:"Continuous improvement",tagBg:"#F1EFE8",tagColor:"#5F5E5A"},
+   ],
+   metrics:[{v:"90min",l:"Pre-interview research"},{v:"8–10",l:"Core story frameworks"},{v:"1",l:"30–60–90 plan"},{v:"24hr",l:"Post-interview debrief"}]},
+
+  {num:"Phase 6",title:"Offer Negotiation & Close",sub:"Final stage (Weeks 12+)",color:"#BA7517",bgColor:"#FAEEDA",icon:"🏆",
+   steps:[
+    {n:1,t:"Know your number: Research market comp before first call",d:"Use: Levels.fyi (tech comp database), Blind (anonymous reports), Glassdoor, PayScale. For VP/Sr. Director cloud/infrastructure at F200–500: base typically $280K–$400K, bonus 15–30% base, equity/RSUs (4-year vest). Nashville market varies from Bay Area. For YOUR profile with 30 years + scale proof: Target $300K–$450K+ total comp. Anchor high—first number sets the frame. Know your walk-away number (BATNA).",tag:"Preparation",tagBg:"#FAECE7",tagColor:"#993C1D"},
+    {n:2,t:"Never accept or decline verbally—always request 48–72 hours to review in writing",d:"When offer arrives: 'Thank you. I'm excited. Can you send this in writing? I'd like 48–72 hours to review all components.' This is professional and expected. Never negotiate on the spot. Components: base salary, bonus target, sign-on bonus, equity (type, amount, vesting, cliff), benefits, relocation, title, reporting line. Understand each before discussing.",tag:"Process",tagBg:"#E6F1FB",tagColor:"#185FA5"},
+    {n:3,t:"Counter with specifics anchored to market data + your value prop",d:"'Based on market research [cite Levels/Blind] and this role's scope—managing [team size] and [systems scale]—I was expecting base in the $XXK range.' This is negotiation. 'I was hoping for more' is not. Anchor to metrics simultaneously: 30 years experience, built platforms at 1,000+ app scale, led 300+ engineers. Make it data-driven, not emotional.",tag:"Execution",tagBg:"#E1F5EE",tagColor:"#0F6E56"},
+    {n:4,t:"Use competing offers strategically (only if real)",d:"Running parallel processes is essential—don't rely on one offer. When you have 2–3 serious conversations simultaneously, a real competing offer is negotiating leverage. But NEVER fabricate. A real offer in-hand legitimately moves timelines and anchors comp. Use it: 'I have another offer on the table with [scope]. Your role is more aligned with my goals, but the comp is lower. Can we close the gap on [base / equity]?'",tag:"Leverage",tagBg:"#EEEDFE",tagColor:"#534AB7"},
+   ],
+   metrics:[{v:"$300K+",l:"Target comp floor"},{v:"72hr",l:"Review time before accepting"},{v:"2–3",l:"Parallel processes"},{v:"100%",l:"Decisions in writing"}]},
+];
+
+let active=0;
+
+function render(){
+  const grid=document.getElementById('phaseGrid');
+  grid.innerHTML=phases.map((p,i)=>`
+    <div class="phase-card ${i===active?'active':''}" onclick="setActive(${i})" style="${i===active?'border-color:'+p.color+';background:'+p.bgColor:''}" >
+      <div class="phase-num">${p.num}</div>
+      <div class="phase-title">${p.icon} ${p.title}</div>
+      <div class="phase-sub">${p.sub}</div>
+      <span class="phase-badge" style="background:${p.bgColor};color:${p.color}">${p.steps.length} actions</span>
+    </div>`).join('');
+
+  const ph=phases[active];
+  document.getElementById('detailPanel').innerHTML=`
+    <div class="panel-header">
+      <div class="panel-icon" style="background:${ph.bgColor};color:${ph.color}">${ph.icon}</div>
+      <div>
+        <div class="panel-title">${ph.title}</div>
+        <div class="panel-subtitle">${ph.num} · ${ph.sub}</div>
+      </div>
+    </div>
+    <div class="step-list">
+      ${ph.steps.map(s=>`
+        <div class="step-item">
+          <div class="step-num" style="background:${ph.bgColor};color:#fff">${s.n}</div>
+          <div class="step-content">
+            <div class="step-title">${s.t}</div>
+            <div class="step-desc">${s.d}</div>
+            <span class="step-tag" style="background:${s.tagBg};color:${s.tagColor}">${s.tag}</span>
+          </div>
+        </div>`).join('')}
+    </div>
+    <div class="metrics-row">
+      ${ph.metrics.map(m=>`<div class="metric-card"><div class="metric-val">${m.v}</div><div class="metric-label">${m.l}</div></div>`).join('')}
+    </div>`;
+}
+
+function setActive(i){active=i;render();}
+
+render();
+</script>
+
+<div class="footer">
+  <p>📬 <strong>Ready to start?</strong> Begin with Phase 1 this week. Update LinkedIn, reach out for recommendations, schedule speaking pitches. Your network is your fastest path to VP-level opportunities.</p>
+  <p style="margin-top:1rem">💪 Your profile is exceptional. This plan is your execution framework. Consistency over the next 4–6 months = offer at $300K-$450K+.</p>
+  <a href="https://github.com/yourusername/adrian-fuller-playbook" class="github-link">📦 View on GitHub</a>
+</div>
+
+</div>
+
+</body>
+</html>
